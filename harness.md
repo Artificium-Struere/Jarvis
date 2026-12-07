@@ -164,7 +164,7 @@ Build Hub: `hub/build-hub.html`, published privately at https://claude.ai/artifa
 
 `build | step | waits on | last updated`
 
-JARVIS | mh3.3 (E7 Debian box merged to main Dec 7, release building; E1: held at mh3.2 for Kev's PC test) | Kev: install the box on the PC (mh3.4): wsl --install once, then box.py install + login | Dec 7
+JARVIS | mh3.3 (E7 Debian box merged Dec 7, image published as release box-20261207-ef0c4a5 (425 MB); E1: held at mh3.2 for Kev's PC test) | Kev: install the box on the PC (mh3.4): wsl --install once, then box.py install + login | Dec 7
 
 ### Step log
 
