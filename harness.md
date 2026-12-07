@@ -164,7 +164,7 @@ Build Hub: `hub/build-hub.html`, published privately at https://claude.ai/artifa
 
 `build | step | waits on | last updated`
 
-JARVIS | mh3.2 (E7 Debian box: PR #2 open, GitHub test build green; E1: held at mh3.2 for Kev's PC test) | Kev: merge the E7 PR when its build is green (mh3.3), then install on the PC (mh3.4) | Dec 7
+JARVIS | mh3.3 (E7 Debian box merged to main Dec 7, release building; E1: held at mh3.2 for Kev's PC test) | Kev: install the box on the PC (mh3.4): wsl --install once, then box.py install + login | Dec 7
 
 ### Step log
 
@@ -219,10 +219,11 @@ JARVIS | mh3.2 (E7 Debian box: PR #2 open, GitHub test build green; E1: held at 
 - Dec 7: mh3.2 Push. E7 PR opened from `ccr-5ef7f80d-8qrm4l` into `main`. It also carries harness.md,
   scope.md, the Build Hub source and the canvas source.
 
+- Dec 7: mh3.3 Merge. PR #2 merged into main (ef0c4a5) by the agent at Kev's request ("can you do it
+  for me"), after a green GitHub test build. Merging triggers the release build of the first box image.
+
 ### Waiting on Kev
 
-- **mh3.3 (E7, Kev)**: merge the PR once its GitHub test build is green. Merging publishes the
-  first box image as a GitHub Release.
 - **mh3.4 (E7, Kev)**: on the PC, run `python linux\box.py install`, `login`, then `ask "..."`,
   and send the `check` output. That's the live verification. Doc 3 is written from it.
 - **E1 (PR #1)**: held at mh3.2 until Kev's fresh-clone `check_audio.py` result arrives. He reported
