@@ -182,12 +182,20 @@ JARVIS | mh2.3 (code held at mh3.2 on PR #1) | Kev: click through the prototype 
   (Claude + spoken yes), hotkey, mute, unplugged mic, network down. Logic tested
   headless, not yet clicked by Kev.
 
+- Dec 7: scope change. Kev asked for JARVIS to have its own Debian Linux, like Grok's,
+  living inside JARVIS and hosted on Git. Back to mh1.4 for this one change: Amendment 1
+  (epic E7, surface S8) was written into `scope.md`, and Kev signed it. The recipe goes in the repo,
+  GitHub Actions builds the image, a Release hosts it, and it runs as a sealed WSL2 distro
+  with no Windows file access and Claude Code inside with bypass on. Running cost stays $0,
+  with the GitHub spending limit at $0. mh2.1 board S8 added to the canvas. The build
+  stays at mh2.3.
+
 ### Waiting on Kev
 
 - **mh2.3 Walkthrough (Kev and agent)**: open the canvas, press Play on the Prototype
   board and click through. Leave a comment on any board you want changed, and confirm or
   change each DEFAULT: the fast-lane list, the yes rules, 7-day transcripts, open speakers,
-  Windows 11 with Python 3.11, and Ctrl+Alt+J. The agent logs and folds in every change.
+  Windows 11 with Python 3.11, and Ctrl+Alt+J. Also walk the new S8 Linux box board. The agent logs and folds in every change.
 - **mh2.4 Freeze (STOP, Kev)**: sign off the canvas. After that, PR #1 resumes at mh3 and
   is checked against the frozen design.
 

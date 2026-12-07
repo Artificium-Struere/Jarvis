@@ -43,6 +43,7 @@ Kev is the only user of every surface.
 | S5 | Desktop hands | Jarvis pastes, types into or focuses other windows | effects in other apps | E4 |
 | S6 | Tray and hotkey | tray icon state, global hotkey to talk or mute, barge-in to interrupt | tray icon, tray menu, mute state | E5 |
 | S7 | Memory and guardrails | `CLAUDE.md` rules, `memory/` notes, starts on boot | text files Kev can read and edit | E6 |
+| S8 | JARVIS's Debian box | JARVIS starts its own sealed Debian Linux, Claude Code works inside it, results come back through JARVIS | spoken summaries; box status in tray and console | E7 |
 
 ### Questions for the owner
 
@@ -69,13 +70,14 @@ One package, JARVIS, staged into six epics. These are the README's six steps.
 | E4 | `desktop.py`: paste / type / focus | not started |
 | E5 | Tray icon, global hotkey, mute, barge-in | not started |
 | E6 | `CLAUDE.md`, `memory/`, guardrails, start on boot | not started |
+| E7 | JARVIS's own Debian box: recipe in the repo, image built on GitHub, runs sealed under WSL2, Claude Code inside with bypass on. Added Dec 7, lands after E3 | not started |
 
 ### Cut list (proposed, Kev confirms at signing)
 
 - Its own file search, shell or web tools. Claude Code does these.
 - Cloud speech-to-text and paid TTS voices. The stack stays local and free.
 - Custom wake word training. It uses the pretrained `hey_jarvis` model.
-- Multi-user support, voice ID, and other machines (Mac, Linux, phone).
+- Multi-user support, voice ID, and other machines (Mac, Linux, phone). JARVIS itself stays a Windows app. The E7 Debian box is its workspace, not a second home for JARVIS.
 - A GUI beyond the tray icon.
 
 ---
@@ -91,6 +93,8 @@ Draft monthly running costs, from the code:
 | edge-tts | $0 | free Microsoft neural voices, no key. This is an unofficial endpoint and may break or be withdrawn |
 | Claude Code (E3) | already paid | Kev's existing plan. No metered API key. Needs a named usage ceiling (rule 6) |
 | GitHub | $0 | existing account |
+| GitHub Actions + Releases (E7) | $0 | builds and hosts the Debian image within the free tier. Spend cap: the GitHub spending limit stays at $0, so a build that runs over the free tier stops and doesn't bill |
+| WSL2 + Debian (E7) | $0 | built into Windows, free |
 | **Total new per month** | **$0** | |
 
 **Price**: $0, internal build (set by Kev, Dec 7)
@@ -102,3 +106,25 @@ Draft monthly running costs, from the code:
 Signed. PR #1 stays held at mh3.2 until the design is frozen at mh2.4 (rule 4).
 
 Signed (Kev, for Artificium Struere): Kev, signed as drafted  Date: Dec 7, 2026
+
+---
+
+## Amendment 1 (Dec 7): E7, JARVIS's own Debian box
+
+Kev asked for JARVIS to have its own Debian Linux, like Grok's sandbox, living inside JARVIS and hosted on Git.
+
+| Decision | Answer (Kev, Dec 7) |
+|---|---|
+| Where it lives | **Inside the JARVIS repo, as a recipe.** `linux/` holds the build steps. A GitHub Actions run builds the image and publishes it as a GitHub Release. JARVIS downloads it and runs it on the PC as a WSL2 distro named `jarvis`. Git stores the recipe and the image; the PC runs it. |
+| What it can see of Windows | **Nothing.** C: is not mounted, Windows programs can't be launched from inside, and the Windows PATH is not passed in. Files go in and out only through JARVIS. |
+| Where Claude Code runs | **Inside the box, with bypass permissions on.** It's safe because the worst it can break is the box, and JARVIS can rebuild it from the recipe in one step. Voice, tray, hotkey and desktop hands stay on Windows. |
+| Reset | Saying "reset your Linux box", or using the tray menu, wipes the box and rebuilds it from the latest image. |
+| Network | The box can reach the internet to install packages and fetch pages. |
+
+Design rules this adds (checked at mh2.3):
+- The box's Claude Code login stays inside the box. Key names only in docs, never values (rule 5).
+- The bypass inside the box never overrides the yes rules. Anything JARVIS does to Windows (desktop hands, files coming back out) still needs a spoken yes.
+- The Claude Code spend cap is unchanged: the current plan only.
+- A build that fails 3 times the same way stops and alerts, never loops (rule 8).
+
+Signed (Kev, for Artificium Struere): Kev, E7 signed  Date: Dec 7, 2026

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S8 JARVIS's Debian box</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0d6b66}a:hover{color:#09504c}
+</style>
+</helmet>
+<div style="width: 1200px; height: 820px; box-sizing: border-box; padding: 48px 56px; background: #eef1f0; color: #14201f; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 22px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #4d5c5a">S8 JARVIS's Debian box · epic E7 · signed Dec 7</div>
+    <h1 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 36px">A Linux machine of its own</h1>
+    <p style="margin: 0; font-size: 15px; color: #4d5c5a; max-width: 800px">The box is defined by a recipe in the JARVIS repo, built on GitHub, and run sealed on Kev's PC. Claude Code works inside it with no permission prompts. If anything breaks, JARVIS rebuilds the box from the recipe.</p>
+  </div>
+
+  <div style="display: flex; gap: 8px; align-items: stretch">
+    <div style="flex: 1; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #0d6b66">GIT · REPO</div>
+      <div style="font-weight: 600; font-size: 14px">Recipe in linux/</div>
+      <div style="font-size: 12px; color: #4d5c5a">Debian 13 plus the tools Claude needs. Versioned with JARVIS.</div>
+    </div>
+    <div style="align-self: center; color: #0d6b66" aria-hidden="true">→</div>
+    <div style="flex: 1; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #0d6b66">GIT · ACTIONS</div>
+      <div style="font-weight: 600; font-size: 14px">Image built</div>
+      <div style="font-size: 12px; color: #4d5c5a">On every recipe change. Free tier, $0 spending limit.</div>
+    </div>
+    <div style="align-self: center; color: #0d6b66" aria-hidden="true">→</div>
+    <div style="flex: 1; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #0d6b66">GIT · RELEASE</div>
+      <div style="font-weight: 600; font-size: 14px">jarvis-box.tar.gz</div>
+      <div style="font-size: 12px; color: #4d5c5a">Hosted as a GitHub Release asset.</div>
+    </div>
+    <div style="align-self: center; color: #0d6b66" aria-hidden="true">→</div>
+    <div style="flex: 1; background: #0d6b66; color: #ffffff; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #cfe9e6">KEV'S PC · WSL2</div>
+      <div style="font-weight: 600; font-size: 14px">Distro "jarvis"</div>
+      <div style="font-size: 12px; color: #d9efec">Imported and started by JARVIS. Sealed from Windows.</div>
+    </div>
+    <div style="align-self: center; color: #0d6b66" aria-hidden="true">→</div>
+    <div style="flex: 1; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #0d6b66">INSIDE</div>
+      <div style="font-weight: 600; font-size: 14px">Claude Code, bypass on</div>
+      <div style="font-size: 12px; color: #4d5c5a">Runs code, installs packages, browses. Can only break the box.</div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 18px">
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-size: 18px">The seal</h2>
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; font-size: 14px">
+        <div>Kev's C: drive</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #a3332b">NOT MOUNTED</div>
+        <div>Launch Windows programs</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #a3332b">BLOCKED</div>
+        <div>Windows PATH</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #a3332b">NOT PASSED IN</div>
+        <div>Internet</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #2f7a3a">ON</div>
+        <div>Files into Windows</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #9a5b00">VIA JARVIS + YES</div>
+        <div>Claude login</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4d5c5a">STAYS IN BOX</div>
+      </div>
+      <div style="font-size: 12px; color: #4d5c5a">Set in the box's /etc/wsl.conf: automount off, interop off, appendWindowsPath off.</div>
+    </div>
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-size: 18px">Sample exchange</h2>
+      <div style="display: flex; flex-direction: column; gap: 7px; font-size: 14px">
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4d5c5a; width: 60px; flex: none">KEV</span><span>Write a script that renames photos by the date they were taken, and test it.</span></div>
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0d6b66; width: 60px; flex: none">JARVIS</span><span>Working on it in my Linux box. (tray: dashed amber)</span></div>
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0d6b66; width: 60px; flex: none">JARVIS</span><span>Done. I tested it on 20 sample photos and it works. Save it to your Documents?</span></div>
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4d5c5a; width: 60px; flex: none">KEV</span><span>Yes.</span></div>
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0d6b66; width: 60px; flex: none">JARVIS</span><span>Saved as rename_photos.py in Documents.</span></div>
+        <div style="height: 1px; background: #e1e7e6"></div>
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4d5c5a; width: 60px; flex: none">KEV</span><span>Reset your Linux box.</span></div>
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0d6b66; width: 60px; flex: none">JARVIS</span><span>That wipes everything in it. Sure? ... Rebuilding from the latest image. About a minute.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":820}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

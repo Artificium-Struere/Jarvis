@@ -138,7 +138,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
       <div class="panel"><details open>
         <summary><span class="eyebrow">mh2 Design</span><span class="count">1</span><span class="names">JARVIS, at mh2.3</span><span class="hint">Steps and stops</span></summary>
         <ol>
-          <li><span class="code">2.1</span><span>Wireframes: done Dec 7, 7 boards</span></li>
+          <li><span class="code">2.1</span><span>Wireframes: done Dec 7, 8 boards (E7 added)</span></li>
           <li><span class="code">2.2</span><span>Prototype: done Dec 7, interactive board</span></li>
           <li><span class="code">2.3</span><span class="stop">Walkthrough: Kev clicks through ← JARVIS</span></li>
           <li><span class="code">2.4</span><span class="stop">STOP, client signs off the freeze</span></li>
@@ -203,7 +203,8 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
           <li>Wake word and cached greeting (epic E1) are written and compile. They have never run on the target machine, and the README asks for testing there.</li>
           <li>PR #1 is open and mergeable, with no CI. It is held, not closed: no code lands before the design freezes at mh2.4.</li>
           <li>Dec 7: price $0, Claude Code capped at the current plan, scope signed as drafted. Five owner questions run on DEFAULTs that the walkthrough confirms: the fast-lane list, the yes rules, 7-day transcripts, open speakers, and Python 3.11.</li>
-          <li>The canvas covers all 7 surfaces. The prototype covers the voice loop, the fast lane, a Claude write with a spoken yes, the hotkey, mute, a dead mic and a network drop.</li>
+          <li>Dec 7: scope amendment E7 signed. JARVIS gets its own sealed Debian box: the recipe is in the repo, the image is built on GitHub, and it runs under WSL2 with Claude Code inside and bypass on. Kev chose no access to Windows files.</li>
+          <li>The canvas covers all 8 surfaces. The prototype covers the voice loop, the fast lane, a Claude write with a spoken yes, the hotkey, mute, a dead mic and a network drop.</li>
         </ul></td></tr>
       </tbody>
     </table>
@@ -299,6 +300,7 @@ const designs=[
   {id:"d7",board:"Hands",name:"Desktop hands",surface:"desktop",frame:"desktop",epic:"E4",show:["Paste, type, focus targets","What it may do unasked","Undo or stop phrase"]},
   {id:"d8",board:"Tray",name:"Tray menu and states",surface:"tray",frame:"phone",epic:"E5",show:["Icon states: listening, muted, thinking, error","Menu: mute, hotkey, quit","Barge-in behaviour"]},
   {id:"d9",board:"Memory",name:"Memory and guardrails",surface:"desktop",frame:"desktop",epic:"E6",show:["CLAUDE.md rules Kev edits","memory/ notes layout","Start on boot setting"]},
+  {id:"d11",board:"Linux",name:"JARVIS's Debian box",surface:"desktop",frame:"desktop",epic:"E7",show:["Recipe in the repo, image built on GitHub, run under WSL2","The seal: no C: drive, no Windows programs, internet on","Claude Code inside with bypass on","Reset rebuilds the box from the latest image"]},
   {id:"d10",board:"Prototype",name:"Prototype: talk to JARVIS",surface:"voice",frame:"desktop",epic:"E1-E6",show:["Press Play, then click what Kev says or does","Tray icon and console follow each step","Wake, timer, invoice move with a spoken yes, hotkey, mute, dead mic, network drop"]}
 ];
 const platforms=[
@@ -307,6 +309,8 @@ const platforms=[
   {name:"Microsoft edge-tts",use:"Renders spoken phrases",login:"none",keys:[],cap:"n/a, free",state:["wait","unofficial endpoint, may break"]},
   {name:"openWakeWord models",use:"hey_jarvis wake model download",login:"none",keys:[],cap:"n/a, free",state:["ok","on PR #1"]},
   {name:"faster-whisper",use:"Local transcription, epic E2",login:"none",keys:[],cap:"n/a, free",state:["held","not wired"]},
+  {name:"GitHub Actions + Releases",use:"Builds and hosts the Debian image for epic E7",login:"Kev's account",keys:[],cap:"GitHub spending limit $0 (Dec 7)",state:["held","not wired"]},
+  {name:"WSL2 + Debian 13",use:"Runs the sealed box on Kev's PC, epic E7",login:"none",keys:[],cap:"n/a, free",state:["held","not wired"]},
   {name:"PyPI",use:"Python packages",login:"none",keys:[],cap:"n/a, free",state:["ok","on PR #1"]}
 ];
 const $=s=>document.querySelector(s);
