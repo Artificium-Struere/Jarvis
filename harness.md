@@ -190,12 +190,18 @@ JARVIS | mh2.3 (code held at mh3.2 on PR #1) | Kev: click through the prototype 
   with the GitHub spending limit at $0. mh2.1 board S8 added to the canvas. The build
   stays at mh2.3.
 
+- Dec 7: scope change. Kev asked for JARVIS to program itself in Linux, building new abilities
+  on request. Amendment 2 (epic E8, surface S9) was written into `scope.md`, and Kev signed it.
+  Abilities are built and run in the box. Each goes in as a GitHub PR opened by the core, and
+  it goes live on a spoken "approve it". The builder may touch abilities only, never the core.
+  The GitHub login stays on Windows. Canvas board S9 added. The build stays at mh2.3.
+
 ### Waiting on Kev
 
 - **mh2.3 Walkthrough (Kev and agent)**: open the canvas, press Play on the Prototype
   board and click through. Leave a comment on any board you want changed, and confirm or
   change each DEFAULT: the fast-lane list, the yes rules, 7-day transcripts, open speakers,
-  Windows 11 with Python 3.11, and Ctrl+Alt+J. Also walk the new S8 Linux box board. The agent logs and folds in every change.
+  Windows 11 with Python 3.11, and Ctrl+Alt+J. Also walk the new S8 Linux box and S9 ability builder boards. The agent logs and folds in every change.
 - **mh2.4 Freeze (STOP, Kev)**: sign off the canvas. After that, PR #1 resumes at mh3 and
   is checked against the frozen design.
 

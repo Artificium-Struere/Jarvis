@@ -138,7 +138,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
       <div class="panel"><details open>
         <summary><span class="eyebrow">mh2 Design</span><span class="count">1</span><span class="names">JARVIS, at mh2.3</span><span class="hint">Steps and stops</span></summary>
         <ol>
-          <li><span class="code">2.1</span><span>Wireframes: done Dec 7, 8 boards (E7 added)</span></li>
+          <li><span class="code">2.1</span><span>Wireframes: done Dec 7, 9 boards (E7, E8 added)</span></li>
           <li><span class="code">2.2</span><span>Prototype: done Dec 7, interactive board</span></li>
           <li><span class="code">2.3</span><span class="stop">Walkthrough: Kev clicks through ← JARVIS</span></li>
           <li><span class="code">2.4</span><span class="stop">STOP, client signs off the freeze</span></li>
@@ -204,7 +204,8 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
           <li>PR #1 is open and mergeable, with no CI. It is held, not closed: no code lands before the design freezes at mh2.4.</li>
           <li>Dec 7: price $0, Claude Code capped at the current plan, scope signed as drafted. Five owner questions run on DEFAULTs that the walkthrough confirms: the fast-lane list, the yes rules, 7-day transcripts, open speakers, and Python 3.11.</li>
           <li>Dec 7: scope amendment E7 signed. JARVIS gets its own sealed Debian box: the recipe is in the repo, the image is built on GitHub, and it runs under WSL2 with Claude Code inside and bypass on. Kev chose no access to Windows files.</li>
-          <li>The canvas covers all 8 surfaces. The prototype covers the voice loop, the fast lane, a Claude write with a spoken yes, the hotkey, mute, a dead mic and a network drop.</li>
+          <li>Dec 7: scope amendment E8 signed. JARVIS builds new abilities for itself on request. They are built in the box, go in as a PR, and go live on "approve it". Abilities only, never the core.</li>
+          <li>The canvas covers all 9 surfaces. The prototype covers the voice loop, the fast lane, a Claude write with a spoken yes, the hotkey, mute, a dead mic and a network drop.</li>
         </ul></td></tr>
       </tbody>
     </table>
@@ -301,6 +302,7 @@ const designs=[
   {id:"d8",board:"Tray",name:"Tray menu and states",surface:"tray",frame:"phone",epic:"E5",show:["Icon states: listening, muted, thinking, error","Menu: mute, hotkey, quit","Barge-in behaviour"]},
   {id:"d9",board:"Memory",name:"Memory and guardrails",surface:"desktop",frame:"desktop",epic:"E6",show:["CLAUDE.md rules Kev edits","memory/ notes layout","Start on boot setting"]},
   {id:"d11",board:"Linux",name:"JARVIS's Debian box",surface:"desktop",frame:"desktop",epic:"E7",show:["Recipe in the repo, image built on GitHub, run under WSL2","The seal: no C: drive, no Windows programs, internet on","Claude Code inside with bypass on","Reset rebuilds the box from the latest image"]},
+  {id:"d12",board:"Abilities",name:"Ability builder",surface:"voice",frame:"voice",epic:"E8",show:["\"Learn to…\": built and tested in the Debian box","The core checks paths and needs, then opens a PR","Live only after Kev says \"approve it\"","The builder can never change the core"]},
   {id:"d10",board:"Prototype",name:"Prototype: talk to JARVIS",surface:"voice",frame:"desktop",epic:"E1-E6",show:["Press Play, then click what Kev says or does","Tray icon and console follow each step","Wake, timer, invoice move with a spoken yes, hotkey, mute, dead mic, network drop"]}
 ];
 const platforms=[

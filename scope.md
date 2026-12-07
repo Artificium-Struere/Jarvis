@@ -44,6 +44,7 @@ Kev is the only user of every surface.
 | S6 | Tray and hotkey | tray icon state, global hotkey to talk or mute, barge-in to interrupt | tray icon, tray menu, mute state | E5 |
 | S7 | Memory and guardrails | `CLAUDE.md` rules, `memory/` notes, starts on boot | text files Kev can read and edit | E6 |
 | S8 | JARVIS's Debian box | JARVIS starts its own sealed Debian Linux, Claude Code works inside it, results come back through JARVIS | spoken summaries; box status in tray and console | E7 |
+| S9 | Ability builder | "Learn to…" → build and test in the box → PR → spoken summary → "approve it" → live; "remove…" undoes it | spoken summaries; PRs on GitHub; abilities listed in the tray | E8 |
 
 ### Questions for the owner
 
@@ -71,6 +72,7 @@ One package, JARVIS, staged into six epics. These are the README's six steps.
 | E5 | Tray icon, global hotkey, mute, barge-in | not started |
 | E6 | `CLAUDE.md`, `memory/`, guardrails, start on boot | not started |
 | E7 | JARVIS's own Debian box: recipe in the repo, image built on GitHub, runs sealed under WSL2, Claude Code inside with bypass on. Added Dec 7, lands after E3 | not started |
+| E8 | Self-built abilities: Kev asks, Claude Code builds and tests the ability in the box, JARVIS opens a PR, Kev says "approve it", and it goes live. Added Dec 7, lands after E7 | not started |
 
 ### Cut list (proposed, Kev confirms at signing)
 
@@ -128,3 +130,35 @@ Design rules this adds (checked at mh2.3):
 - A build that fails 3 times the same way stops and alerts, never loops (rule 8).
 
 Signed (Kev, for Artificium Struere): Kev, E7 signed  Date: Dec 7, 2026
+
+---
+
+## Amendment 2 (Dec 7): E8, JARVIS builds its own abilities
+
+Kev asked for JARVIS to program itself using Linux, building the new abilities he asks for.
+
+| Decision | Answer (Kev, Dec 7) |
+|---|---|
+| Where abilities run | **Inside the Debian box.** An ability that needs Windows, like typing into an app or saving a file, asks the core through the existing hands (E4), which keep the spoken-yes rule. |
+| How one goes live | **Spoken approve plus a GitHub PR.** It's built on a branch `ability/<name>` and tested in the box. JARVIS opens a PR and says what it does and what it can touch. Kev says "approve it" (or merges on GitHub), and it goes live. |
+| What it may change | **Abilities only.** The core (voice loop, rules, tray, hands, the ability loader itself) and `CLAUDE.md` are off limits to the builder. Core changes go through Kev and the normal ring. |
+
+### How an ability is shaped
+
+`abilities/<name>/` holds:
+- `ability.toml`: the name, the phrases that trigger it, and what it needs. Needs come from a fixed list: `internet`, `hands.focus`, `hands.paste`, `hands.type`, `files.save`, `schedule`.
+- `run.py`: the code, run inside the box.
+- `test_ability.py`: its tests. It doesn't go live without passing tests.
+- `README.md`: one paragraph JARVIS reads aloud when asking for approval.
+
+### Guardrails enforced by the core (not by the builder)
+
+- **The GitHub login stays on Windows.** The box has no GitHub credential. The core pulls the finished branch out of the box, checks it, pushes it and opens the PR.
+- **Path check.** Before pushing, the core rejects any change outside `abilities/<name>/`.
+- **Needs check.** At run time, an ability may use only the needs it declared and Kev approved. An undeclared request is refused and logged.
+- **Merge only on Kev's word.** Only the core merges, and only after "approve it" or a GitHub merge by Kev. A private repo on a free GitHub plan can't enforce branch protection, so this rule lives in the core's code.
+- **Paid services and keys stop.** An ability that needs a paid API or a new key stops and asks Kev for the key and a named spend cap first (rules 5 and 6).
+- **Failed builds stop.** 3 identical build or test failures stop the attempt and report it, never loop (rule 8).
+- **Undo.** "Remove the <name> ability" reverts its PR after a spoken yes.
+
+Signed (Kev, for Artificium Struere): Kev, E8 signed  Date: Dec 7, 2026
