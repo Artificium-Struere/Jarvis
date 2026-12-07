@@ -164,28 +164,32 @@ Build Hub: `hub/build-hub.html`, published privately at https://claude.ai/artifa
 
 `build | step | waits on | last updated`
 
-JARVIS | mh1.3 (code already at mh3.2: PR #1 open, held) | Kev: set price + monthly running cost (mh1.3 STOP), then sign scope.md (mh1.4 STOP) | Nov 9
+JARVIS | mh2.3 (code held at mh3.2 on PR #1) | Kev: click through the prototype and confirm or change the 6 DEFAULTs (mh2.3), then sign off the freeze (mh2.4 STOP) | Dec 7
 
-### Placement evidence (Nov 9)
+### Step log
 
-- Furthest step reached: **mh3.2**. Branch `claude/jarvis-windows-voice-assistant-j3xj57`,
-  PR #1 open against `main` (mergeable, no CI checks, 1,003 lines added). `main`
-  holds only the initial README. Not merged and never run on the target Windows
-  machine, so there is no mh3.3 or mh3.4.
-- Owed earlier steps:
-  - mh1: no scope, price or signature existed. mh1.1 and mh1.2 run Nov 9 → `scope.md`.
-    mh1.3 and mh1.4 are open STOPs.
-  - mh2: all three docs owed (canvas, prototype, live vs design). No design work exists.
-- PR #1 is held at mh3.2 until mh1.4 is signed and mh2.4 is frozen (rule 4, "no code
-  before contract"). It is not closed: the code is kept and is checked against the
-  frozen design when mh3 resumes.
+- Nov 9: Apply. Placed JARVIS from evidence: code at mh3.2 (PR #1 open, mergeable,
+  no CI, never run on the Windows PC), with mh1 and mh2 owed. Ran mh1.1 Discovery and
+  mh1.2 Concept → `scope.md`. Stopped at the mh1.3 STOP.
+- Dec 7: mh1.3 STOP answered. Price $0 (internal build). Running cost $0 new per month.
+  Claude Code spend cap: the current plan only, no extra usage.
+- Dec 7: mh1.4 STOP answered. Kev signed `scope.md` as drafted and accepted the cut list.
+  The six owner questions were left open, so the design uses safe DEFAULTs (listed in `scope.md`).
+- Dec 7: mh2.1 Wireframes done. Doc 1 of 3, the canvas: 7 boards, one per surface S1 to S7.
+  Canvas: https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x (source in `design/canvas/`).
+- Dec 7: mh2.2 Prototype done. Doc 2 of 3: the interactive "Prototype" board on the same
+  canvas (press Play). It runs on sample data: wake, timer (fast lane), invoice move
+  (Claude + spoken yes), hotkey, mute, unplugged mic, network down. Logic tested
+  headless, not yet clicked by Kev.
 
-### Open STOPs: the one thing the person does
+### Waiting on Kev
 
-- **mh1.3 (Kev, as builder)**: write the price and the monthly running cost into
-  `scope.md` → Proposal. The draft running cost is $0 plus the Claude Code plan you
-  already pay for.
-- **mh1.4 (Kev, as client)**: sign `scope.md` → Contract (name and date).
+- **mh2.3 Walkthrough (Kev and agent)**: open the canvas, press Play on the Prototype
+  board and click through. Leave a comment on any board you want changed, and confirm or
+  change each DEFAULT: the fast-lane list, the yes rules, 7-day transcripts, open speakers,
+  Windows 11 with Python 3.11, and Ctrl+Alt+J. The agent logs and folds in every change.
+- **mh2.4 Freeze (STOP, Kev)**: sign off the canvas. After that, PR #1 resumes at mh3 and
+  is checked against the frozen design.
 
 ---
 

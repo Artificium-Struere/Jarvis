@@ -1,7 +1,7 @@
 # JARVIS scope
 
 Output of mh1 Prelim. Client: Artificium Struere. Owner and only user: Kev.
-Status: **mh1.1 and mh1.2 done Nov 9. mh1.3 and mh1.4 are open STOPs.**
+Status: **mh1 complete. Price set and scope signed Dec 7, 2026. Cut list accepted as drafted.**
 
 ---
 
@@ -44,14 +44,16 @@ Kev is the only user of every surface.
 | S6 | Tray and hotkey | tray icon state, global hotkey to talk or mute, barge-in to interrupt | tray icon, tray menu, mute state | E5 |
 | S7 | Memory and guardrails | `CLAUDE.md` rules, `memory/` notes, starts on boot | text files Kev can read and edit | E6 |
 
-### Questions for the owner (answer before signing)
+### Questions for the owner
 
-1. Which tasks should the fast lane (E2) answer locally, and which go to Claude Code (E3)?
-2. What may the allowlist (E3) and desktop hands (E4) do without asking first, and what always needs a spoken confirm?
-3. Should transcripts or audio be kept? If so, where are they kept and for how long?
-4. Which Claude Code plan runs E3, and what monthly usage ceiling is acceptable? (spend cap, rule 6)
-5. Which mic and speakers does it run on: a headset, or open speakers? This decides how much barge-in and echo work E5 needs.
-6. Which Windows and Python versions? The README targets Python 3.11. It says 3.13 has patchy onnxruntime wheels.
+Kev signed as drafted without answering these. The mh2 canvas uses the safe defaults marked **Default** below, and the mh2.3 walkthrough confirms or changes each one.
+
+1. Which tasks should the fast lane (E2) answer locally, and which go to Claude Code (E3)? **Default**: time, date, timers, mute and repeat stay local. Everything else goes to Claude Code.
+2. What may the allowlist (E3) and desktop hands (E4) do without asking first, and what always needs a spoken confirm? **Default**: read-only actions run unasked. Anything that writes, sends, deletes or types into another app needs a spoken "yes".
+3. Should transcripts or audio be kept? If so, where are they kept and for how long? **Default**: audio is never kept. Text transcripts stay in `memory/` for 7 days, on your machine only.
+4. Which Claude Code plan runs E3, and what monthly usage ceiling is acceptable? (spend cap, rule 6) **Answered Dec 7**: the current plan only, no extra usage.
+5. Which mic and speakers does it run on: a headset, or open speakers? This decides how much barge-in and echo work E5 needs. **Default**: open speakers, the harder case. The mic is closed while JARVIS speaks, and barge-in uses the hotkey.
+6. Which Windows and Python versions? The README targets Python 3.11. It says 3.13 has patchy onnxruntime wheels. **Default**: Windows 11 and Python 3.11.
 
 ---
 
@@ -91,12 +93,12 @@ Draft monthly running costs, from the code:
 | GitHub | $0 | existing account |
 | **Total new per month** | **$0** | |
 
-**Price**: ______ (Kev writes this; an internal build can be $0)
-**Monthly running cost accepted**: ______
-**Spend cap for Claude Code usage**: ______
+**Price**: $0, internal build (set by Kev, Dec 7)
+**Monthly running cost accepted**: $0 new per month
+**Spend cap for Claude Code usage**: the current plan only. No extra metered usage. If the plan limit is hit, JARVIS says so and stops calling Claude.
 
 ## mh1.4 Contract: STOP, client signs
 
-No new code before this line is signed. PR #1 is held at mh3.2 until then.
+Signed. PR #1 stays held at mh3.2 until the design is frozen at mh2.4 (rule 4).
 
-Signed (Kev, for Artificium Struere): ______  Date: ______
+Signed (Kev, for Artificium Struere): Kev, signed as drafted  Date: Dec 7, 2026

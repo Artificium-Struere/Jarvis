@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S6 Tray and hotkey</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0d6b66}a:hover{color:#09504c}
+</style>
+</helmet>
+<div style="width: 1200px; height: 820px; box-sizing: border-box; padding: 48px 56px; background: #eef1f0; color: #14201f; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #4d5c5a">S6 Tray and hotkey · epic E5</div>
+    <h1 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 36px">Always one glance away</h1>
+    <p style="margin: 0; font-size: 15px; color: #4d5c5a; max-width: 780px">A tray icon shows what JARVIS is doing. One global hotkey talks, mutes and interrupts, so Kev never has to shout over it. DEFAULT is open speakers, the harder case for echo.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#0d6b66" stroke-width="3"></circle></svg>
+      <div style="font-weight: 600">Listening</div>
+      <div style="font-size: 13px; color: #4d5c5a">Teal ring. Waiting for the wake word.</div>
+    </div>
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="#0d6b66"></circle></svg>
+      <div style="font-weight: 600">Hearing</div>
+      <div style="font-size: 13px; color: #4d5c5a">Solid teal. Recording a request.</div>
+    </div>
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#9a5b00" stroke-width="3" stroke-dasharray="6 5"></circle></svg>
+      <div style="font-weight: 600">Thinking</div>
+      <div style="font-size: 13px; color: #4d5c5a">Dashed amber. Claude is working.</div>
+    </div>
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#5b6a68" stroke-width="3"></circle><line x1="9" y1="31" x2="31" y2="9" stroke="#5b6a68" stroke-width="3"></line></svg>
+      <div style="font-weight: 600">Muted</div>
+      <div style="font-size: 13px; color: #4d5c5a">Grey, struck through. Mic fully closed.</div>
+    </div>
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="#a3332b"></circle><rect x="18.5" y="11" width="3" height="11" fill="#ffffff"></rect><rect x="18.5" y="25" width="3" height="3" fill="#ffffff"></rect></svg>
+      <div style="font-weight: 600">Problem</div>
+      <div style="font-size: 13px; color: #4d5c5a">Red. Mic, network or Claude limit. Hover for the cause.</div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 24px; align-items: flex-start">
+    <div style="width: 300px; flex: none; background: #ffffff; border: 1px solid #a9b6b4; border-radius: 8px; padding: 6px; box-shadow: 0 6px 20px rgba(20,32,31,0.15); display: flex; flex-direction: column; font-size: 14px">
+      <div style="padding: 10px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4d5c5a; border-bottom: 1px solid #e1e7e6">JARVIS · Listening</div>
+      <button style="all: unset; padding: 10px 12px; display: flex; justify-content: space-between">Mute <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4d5c5a">Ctrl+Alt+J twice</span></button>
+      <button style="all: unset; padding: 10px 12px">Repeat last answer</button>
+      <button style="all: unset; padding: 10px 12px">Open console</button>
+      <button style="all: unset; padding: 10px 12px">Check audio</button>
+      <button style="all: unset; padding: 10px 12px">Open memory folder</button>
+      <button style="all: unset; padding: 10px 12px; display: flex; justify-content: space-between">Start with Windows <span style="color: #0d6b66">On</span></button>
+      <div style="border-top: 1px solid #e1e7e6"></div>
+      <button style="all: unset; padding: 10px 12px">Quit JARVIS</button>
+    </div>
+    <div style="flex: 1; min-width: 0; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-size: 18px">Hotkey: Ctrl+Alt+J</h2>
+      <div style="display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 8px 16px; font-size: 14px">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">Press once</div><div>Talk now, no wake word needed.</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">Press while speaking</div><div>Barge-in: JARVIS stops talking at once and listens.</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">Press twice</div><div>Mute or unmute. The mic is closed, not just ignored.</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px">Hold 2 s</div><div>Cancel whatever Claude or the hands are doing.</div>
+      </div>
+      <div style="font-size: 12px; color: #4d5c5a">The key choice is a placeholder for the walkthrough. It must not clash with apps Kev already uses.</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":820}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

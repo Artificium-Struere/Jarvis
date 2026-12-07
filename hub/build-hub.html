@@ -84,6 +84,8 @@ td .sub{display:block;font-size:12px;color:var(--muted)}
 .frame{aspect-ratio:16/10;max-width:100%;border:2px dashed var(--owed);border-radius:6px;display:grid;place-items:center;background:repeating-linear-gradient(135deg,transparent 0 10px,var(--owed-soft) 10px 11px)}
 .frame.phone{aspect-ratio:9/13;width:58%;margin:0 auto;border-radius:14px}
 .frame.voice{aspect-ratio:16/10;border-radius:40px}
+.frame.drafted{border:2px solid var(--accent);background:repeating-linear-gradient(135deg,transparent 0 10px,var(--accent-soft) 10px 11px)}
+.frame.drafted span{color:var(--accent)}
 .frame span{font-family:var(--f-mono);font-size:12px;font-weight:500;color:var(--owed);background:var(--panel);padding:2px 8px;border-radius:4px}
 .card .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
 .preview{padding:18px;display:grid;gap:10px}
@@ -116,37 +118,37 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 <!-- ============================================================ OVERVIEW -->
 <main id="overview" data-view>
   <div class="sec">
-    <span class="eyebrow">Updated Nov 9, 2026 · 1 build</span>
-    <h1>JARVIS is at <span class="code">mh1.3</span>. It waits on Kev to set the price.</h1>
-    <p class="lede">The code has already reached <span class="code">mh3.2</span>: PR #1 is open and held. Scope and design were skipped, so they are owed first. Next step: <span class="code">mh1.4</span>, sign the scope.</p>
+    <span class="eyebrow">Updated Dec 7, 2026 · 1 build</span>
+    <h1>JARVIS is at <span class="code">mh2.3</span>. It waits on Kev to walk through the prototype.</h1>
+    <p class="lede">Scope signed Dec 7 at a $0 price. The canvas and prototype are drafted: <a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x">open the canvas</a> and press Play on the Prototype board. The code is held at <span class="code">mh3.2</span> on PR #1 until the design freezes at <span class="code">mh2.4</span>.</p>
   </div>
 
   <section class="sec" aria-labelledby="ring-h">
     <h2 id="ring-h">The ring</h2>
     <div class="grid4 ring">
-      <div class="panel"><details open>
-        <summary><span class="eyebrow">mh1 Prelim</span><span class="count">1</span><span class="names">JARVIS, at mh1.3</span><span class="hint">Steps and stops</span></summary>
+      <div class="panel"><details>
+        <summary><span class="eyebrow">mh1 Prelim</span><span class="count">0</span><span class="names">JARVIS passed Dec 7</span><span class="hint">Steps and stops</span></summary>
         <ol>
-          <li><span class="code">1.1</span><span>Discovery: done Nov 9 from the repo. 6 owner questions open</span></li>
+          <li><span class="code">1.1</span><span>Discovery: done Nov 9. The 6 owner questions became DEFAULTs</span></li>
           <li><span class="code">1.2</span><span>Concept: done. 6 epics, cut list drafted</span></li>
-          <li><span class="code">1.3</span><span class="stop">STOP, builder sets price ← JARVIS</span></li>
-          <li><span class="code">1.4</span><span class="stop">STOP, client signs</span></li>
+          <li><span class="code">1.3</span><span>STOP, builder sets price: $0, Dec 7</span></li>
+          <li><span class="code">1.4</span><span>STOP, client signs: signed Dec 7</span></li>
         </ol>
       </details></div>
-      <div class="panel"><details>
-        <summary><span class="eyebrow">mh2 Design</span><span class="count">0</span><span class="names">JARVIS owes all three docs</span><span class="hint">Steps and stops</span></summary>
+      <div class="panel"><details open>
+        <summary><span class="eyebrow">mh2 Design</span><span class="count">1</span><span class="names">JARVIS, at mh2.3</span><span class="hint">Steps and stops</span></summary>
         <ol>
-          <li><span class="code">2.1</span><span>Wireframes: owed</span></li>
-          <li><span class="code">2.2</span><span>Prototype: owed</span></li>
-          <li><span class="code">2.3</span><span>Walkthrough: owed</span></li>
+          <li><span class="code">2.1</span><span>Wireframes: done Dec 7, 7 boards</span></li>
+          <li><span class="code">2.2</span><span>Prototype: done Dec 7, interactive board</span></li>
+          <li><span class="code">2.3</span><span class="stop">Walkthrough: Kev clicks through ← JARVIS</span></li>
           <li><span class="code">2.4</span><span class="stop">STOP, client signs off the freeze</span></li>
         </ol>
       </details></div>
       <div class="panel"><details>
-        <summary><span class="eyebrow">mh3 Dev</span><span class="count">0</span><span class="names">JARVIS code held at mh3.2 (PR #1)</span><span class="hint">Steps and gates</span></summary>
+        <summary><span class="eyebrow">mh3 Dev</span><span class="count">0</span><span class="names">JARVIS code held at mh3.2 (PR #1) until mh2.4</span><span class="hint">Steps and gates</span></summary>
         <ol>
           <li><span class="code">3.1</span><span>Branch: reached</span></li>
-          <li><span class="code">3.2</span><span>Push: PR #1 open, held until mh2.4</span></li>
+          <li><span class="code">3.2</span><span>Push: PR #1 open, held until the freeze</span></li>
           <li><span class="code">3.3</span><span>Merge: not yet</span></li>
           <li><span class="code">3.4</span><span class="stop">Deploy. Gates: money, live DB, store publishing, key rotation, contact sends</span></li>
         </ol>
@@ -193,15 +195,15 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
       <tbody>
         <tr>
           <td><button class="row-toggle" aria-expanded="false" aria-controls="n-jarvis">JARVIS</button><span class="sub">Windows voice assistant</span></td>
-          <td><span class="code">mh1.3</span><span class="sub">code at mh3.2, held</span></td>
+          <td><span class="code">mh2.3</span><span class="sub">code at mh3.2, held</span></td>
           <td>Kev's Windows PC<span class="sub">not run there yet</span></td>
-          <td><span class="pill wait">Kev: set price</span></td>
+          <td><span class="pill wait">Kev: walkthrough</span></td>
         </tr>
         <tr class="notes" id="n-jarvis" hidden><td colspan="4"><ul>
           <li>Wake word and cached greeting (epic E1) are written and compile. They have never run on the target machine, and the README asks for testing there.</li>
-          <li>PR #1 is open and mergeable, with no CI. It is held, not closed: no code lands before the scope is signed and the design is frozen.</li>
-          <li>The six owner questions in scope.md need answers before signing: fast lane vs Claude, the allowlist, transcript retention, the Claude usage cap, the audio hardware, and the Python version.</li>
-          <li>After mh1.4: the mh2 canvas covers 7 surfaces (voice, console, setup and diagnostics, Claude bridge, desktop hands, tray and hotkey, memory).</li>
+          <li>PR #1 is open and mergeable, with no CI. It is held, not closed: no code lands before the design freezes at mh2.4.</li>
+          <li>Dec 7: price $0, Claude Code capped at the current plan, scope signed as drafted. Five owner questions run on DEFAULTs that the walkthrough confirms: the fast-lane list, the yes rules, 7-day transcripts, open speakers, and Python 3.11.</li>
+          <li>The canvas covers all 7 surfaces. The prototype covers the voice loop, the fast lane, a Claude write with a spoken yes, the hotkey, mute, a dead mic and a network drop.</li>
         </ul></td></tr>
       </tbody>
     </table>
@@ -214,10 +216,10 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
         <thead><tr><th>App</th><th>1 · Canvas</th><th>2 · Prototype</th><th>3 · Live vs design</th><th>Scope</th></tr></thead>
         <tbody><tr>
           <td><b>JARVIS</b></td>
-          <td><span class="pill owed">Owed</span></td>
-          <td><span class="pill owed">Owed</span></td>
-          <td><span class="pill owed">Owed</span></td>
-          <td><span class="pill wait">scope.md, unsigned</span></td>
+          <td><a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x" class="pill ok">Drafted Dec 7</a></td>
+          <td><a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x#artboard-Prototype" class="pill ok">Drafted Dec 7</a></td>
+          <td><span class="pill owed">Owed until mh3.4</span></td>
+          <td><span class="pill ok">scope.md, signed Dec 7</span></td>
         </tr></tbody>
       </table>
     </div>
@@ -229,7 +231,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
   <div class="sec">
     <span class="eyebrow">P3 · canvases, prototypes, live vs design</span>
     <h1>Designs</h1>
-    <p class="lede">No designs exist yet. Each frame below is a screen the mh2 canvas must cover. They are all marked Owed until mh2.1 draws them.</p>
+    <p class="lede">Drafted Dec 7 and not yet frozen. Tap a board for its summary, or <a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x">open the canvas</a> to see it full size.</p>
   </div>
   <div class="tools">
     <input id="design-search" type="search" placeholder="Search screens" aria-label="Search screens">
@@ -244,7 +246,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
   <div class="two">
     <div class="panel">
       <h3>How to edit</h3>
-      <p>After mh1.4, the canvas is drawn as a Design artifact and linked here. Changes from the walkthrough go onto it until the mh2.4 freeze. After the freeze, new ideas go on a separate concepts canvas.</p>
+      <p>Open the <a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x">canvas</a>. Comment on any board you want changed, or double-click its text to edit it. Changes from the walkthrough go onto it until the mh2.4 freeze. After the freeze, new ideas go on a separate concepts canvas. A copy of the source is in the repo under <span class="code">design/canvas/</span>.</p>
     </div>
     <div class="panel">
       <h3>Brand system <span class="pill owed">Owed</span></h3>
@@ -273,7 +275,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
   <div class="sec">
     <span class="eyebrow">P4 · key names only, never values</span>
     <h1>Platforms</h1>
-    <p class="lede">The stack runs locally and is free, apart from Claude Code. Claude Code needs a named usage cap before epic E3 connects it.</p>
+    <p class="lede">The stack runs locally and is free. Claude Code is capped at the plan Kev already pays for, with no extra usage.</p>
   </div>
   <div class="tablebox">
     <table>
@@ -288,19 +290,20 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 
 <script>
 const designs=[
-  {id:"d1",name:"Wake and greeting",surface:"voice",frame:"voice",epic:"E1",show:["Wake fires on \"Hey Jarvis\"","Cached greeting plays with no delay","Mic closed during playback","Back to listening"]},
-  {id:"d2",name:"Console: listening",surface:"desktop",frame:"desktop",epic:"E1",show:["Banner and model ready line","Wake event log lines with score","Loud STOPPED error states"]},
-  {id:"d3",name:"Console: tune meter",surface:"desktop",frame:"desktop",epic:"E1",show:["Live score bar 0 to 1","Threshold marker","Noise floor vs wake peak"]},
-  {id:"d4",name:"Setup and check_audio",surface:"desktop",frame:"desktop",epic:"E1",show:["Asset report","Four layer check: devices, mic meter, playback, edge-tts","Which layer broke, and the fix"]},
-  {id:"d5",name:"Voice round trip",surface:"voice",frame:"voice",epic:"E2",show:["Request after wake","Fast lane vs Claude routing","Spoken answer","Offline and mic error phrases"]},
-  {id:"d6",name:"Claude bridge confirm",surface:"voice",frame:"voice",epic:"E3",show:["Allowlist hit or spoken confirm","Session resume","Spoken summary of what Claude did"]},
-  {id:"d7",name:"Desktop hands",surface:"desktop",frame:"desktop",epic:"E4",show:["Paste, type, focus targets","What it may do unasked","Undo or stop phrase"]},
-  {id:"d8",name:"Tray menu and states",surface:"tray",frame:"phone",epic:"E5",show:["Icon states: listening, muted, thinking, error","Menu: mute, hotkey, quit","Barge-in behaviour"]},
-  {id:"d9",name:"Memory and guardrails",surface:"desktop",frame:"desktop",epic:"E6",show:["CLAUDE.md rules Kev edits","memory/ notes layout","Start on boot setting"]}
+  {id:"d1",board:"Main",name:"Wake and greeting",surface:"voice",frame:"voice",epic:"E1",show:["Wake fires on \"Hey Jarvis\"","Cached greeting plays with no delay","Mic closed during playback","Back to listening"]},
+  {id:"d2",board:"Console",name:"Console: listening",surface:"desktop",frame:"desktop",epic:"E1",show:["Banner and model ready line","Wake event log lines with score","Loud STOPPED error states"]},
+  {id:"d3",board:"Console",name:"Console: tune meter",surface:"desktop",frame:"desktop",epic:"E1",show:["Live score bar 0 to 1","Threshold marker","Noise floor vs wake peak"]},
+  {id:"d4",board:"Diagnostics",name:"Setup and check_audio",surface:"desktop",frame:"desktop",epic:"E1",show:["Asset report","Four layer check: devices, mic meter, playback, edge-tts","Which layer broke, and the fix"]},
+  {id:"d5",board:"Main",name:"Voice round trip",surface:"voice",frame:"voice",epic:"E2",show:["Request after wake","Fast lane vs Claude routing","Spoken answer","Offline and mic error phrases"]},
+  {id:"d6",board:"Bridge",name:"Claude bridge confirm",surface:"voice",frame:"voice",epic:"E3",show:["Allowlist hit or spoken confirm","Session resume","Spoken summary of what Claude did"]},
+  {id:"d7",board:"Hands",name:"Desktop hands",surface:"desktop",frame:"desktop",epic:"E4",show:["Paste, type, focus targets","What it may do unasked","Undo or stop phrase"]},
+  {id:"d8",board:"Tray",name:"Tray menu and states",surface:"tray",frame:"phone",epic:"E5",show:["Icon states: listening, muted, thinking, error","Menu: mute, hotkey, quit","Barge-in behaviour"]},
+  {id:"d9",board:"Memory",name:"Memory and guardrails",surface:"desktop",frame:"desktop",epic:"E6",show:["CLAUDE.md rules Kev edits","memory/ notes layout","Start on boot setting"]},
+  {id:"d10",board:"Prototype",name:"Prototype: talk to JARVIS",surface:"voice",frame:"desktop",epic:"E1-E6",show:["Press Play, then click what Kev says or does","Tray icon and console follow each step","Wake, timer, invoice move with a spoken yes, hotkey, mute, dead mic, network drop"]}
 ];
 const platforms=[
   {name:"GitHub",use:"Repo, PRs, previews",login:"Kev's account",keys:[],cap:"n/a, free",state:["ok","in use"]},
-  {name:"Claude Code",use:"The brain from epic E3 (`claude -p`)",login:"Kev's plan",keys:[],cap:"Owed: name a usage ceiling before E3",state:["wait","wired at E3"]},
+  {name:"Claude Code",use:"The brain from epic E3 (`claude -p`)",login:"Kev's plan",keys:[],cap:"Current plan only, no extra usage (Dec 7)",state:["wait","wired at E3"]},
   {name:"Microsoft edge-tts",use:"Renders spoken phrases",login:"none",keys:[],cap:"n/a, free",state:["wait","unofficial endpoint, may break"]},
   {name:"openWakeWord models",use:"hey_jarvis wake model download",login:"none",keys:[],cap:"n/a, free",state:["ok","on PR #1"]},
   {name:"faster-whisper",use:"Local transcription, epic E2",login:"none",keys:[],cap:"n/a, free",state:["held","not wired"]},
@@ -329,12 +332,12 @@ let filter="all";
 function drawGallery(){
   const q=$("#design-search").value.trim().toLowerCase();
   const list=designs.filter(d=>(filter==="all"||d.surface===filter)&&(!q||(d.name+" "+d.epic+" "+d.show.join(" ")).toLowerCase().includes(q)));
-  $("#gallery").innerHTML=list.length?list.map(d=>`<button class="card" data-id="${d.id}" aria-label="Preview ${esc(d.name)}"><div class="frame ${d.frame}"><span>Owed</span></div><b>${esc(d.name)}</b><div class="meta"><span>JARVIS · ${d.epic}</span><span>${d.surface}</span></div></button>`).join(""):`<div class="empty">No screens match.</div>`;
+  $("#gallery").innerHTML=list.length?list.map(d=>`<button class="card" data-id="${d.id}" aria-label="Preview ${esc(d.name)}"><div class="frame ${d.frame} drafted"><span>${d.board}</span></div><b>${esc(d.name)}</b><div class="meta"><span>JARVIS · ${d.epic}</span><span>${d.surface}</span></div></button>`).join(""):`<div class="empty">No screens match.</div>`;
   $("#gallery").querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>preview(c.dataset.id)));
 }
 function preview(id){
   const d=designs.find(x=>x.id===id); const p=$("#preview");
-  p.innerHTML=`<span class="eyebrow">Preview · ${d.epic} · ${d.surface}</span><h3>${esc(d.name)} <span class="pill owed">Owed</span></h3><p>Nothing has been drawn yet. At mh2.1 the canvas must show:</p><ul>${d.show.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`;
+  p.innerHTML=`<span class="eyebrow">Preview · ${d.epic} · ${d.surface}</span><h3>${esc(d.name)} <span class="pill ok">Drafted Dec 7</span></h3><p>The board shows:</p><ul>${d.show.map(s=>`<li>${esc(s)}</li>`).join("")}</ul><p><a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x#artboard-${d.board}">Open this board on the canvas</a></p>`;
   p.hidden=false; p.scrollIntoView({block:"nearest"});
 }
 $("#design-search").addEventListener("input",drawGallery);

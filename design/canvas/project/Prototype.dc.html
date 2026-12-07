@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JARVIS prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0d6b66}a:hover{color:#09504c}
+.act:hover{border-color:#0d6b66}
+.act:focus-visible{outline:2px solid #0d6b66;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1280px; height: 820px; box-sizing: border-box; padding: 40px 48px; background: #eef1f0; color: #14201f; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 20px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #4d5c5a">mh2.2 prototype · doc 2 of 3 · press Play</div>
+      <h1 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 32px">Talk to JARVIS</h1>
+      <p style="margin: 0; font-size: 14px; color: #4d5c5a; max-width: 640px">Click what Kev says or does. The conversation, tray icon and console follow the rules on the canvas. Data is sample data.</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 10px 14px">
+      <div style="width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; {{trayStyle}}"></div>
+      <div style="display: flex; flex-direction: column">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #4d5c5a">TRAY</span>
+        <span style="font-weight: 600; font-size: 14px">{{trayLabel}}</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 300px minmax(0, 1fr) 360px; gap: 18px; flex: 1; min-height: 0">
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #4d5c5a">KEV SAYS OR DOES</div>
+      <sc-for list="{{actions}}" as="a" hint-placeholder-count="10">
+        <button class="act" onClick="{{a.run}}" style="font: inherit; font-size: 14px; text-align: left; padding: 9px 12px; border: 1px solid #c9d3d1; border-radius: 6px; background: {{a.bg}}; color: #14201f; cursor: pointer">{{a.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow: hidden">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #4d5c5a">CONVERSATION (what Kev hears)</div>
+      <div style="display: flex; flex-direction: column; gap: 8px; overflow-y: auto">
+        <sc-for list="{{lines}}" as="l" hint-placeholder-count="4">
+          <div style="display: flex; gap: 10px; font-size: 14px">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; width: 60px; flex: none; color: {{l.color}}">{{l.who}}</span>
+            <span>{{l.text}}</span>
+          </div>
+        </sc-for>
+        <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+          <div style="font-size: 14px; color: #4d5c5a">JARVIS is asleep and listening. Start with "Hey Jarvis".</div>
+        </sc-if>
+      </div>
+    </div>
+
+    <div style="background: #14201f; color: #d5e2df; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.5">
+      <div style="font-size: 11px; letter-spacing: 0.06em; color: #93a5a2">CONSOLE</div>
+      <sc-for list="{{log}}" as="g" hint-placeholder-count="4">
+        <div style="color: {{g.color}}">{{g.text}}</div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { phase: 'sleep', muted: false, mic: true, online: true, lines: [], log: [{ t: 'Listening for "Hey Jarvis".', c: '#d5e2df' }], clock: 0 };
+}
+stamp() {
+const m = 14 + Math.floor(this.state.clock / 60);
+const s = this.state.clock % 60;
+return '[09:' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') + ']';
+}
+push(lines, logs, patch) {
+const t = this.stamp();
+const L = this.state.lines.concat(lines.map(([who, text]) => ({ who, text })));
+const G = this.state.log.concat(logs.map(([text, c]) => ({ t: t + ' ' + text, c: c || '#d5e2df' })));
+this.setState(Object.assign({ lines: L.slice(-12), log: G.slice(-14), clock: this.state.clock + 7 }, patch || {}));
+}
+note(text, c) { this.push([], [[text, c || '#e6a94a']]); }
+wake() {
+const s = this.state;
+if (!s.mic) return this.note('mic offline, wake word unheard', '#f08a80');
+if (s.muted) return this.note('muted: mic closed, nothing heard');
+this.push([['KEV', 'Hey Jarvis.'], ['JARVIS', "What's up killa Kev!"]], [['wake word (score 0.873) -> greeting']], { phase: 'awake' });
+}
+needAwake() {
+const s = this.state;
+if (!s.mic) { this.note('mic offline', '#f08a80'); return false; }
+if (s.muted) { this.note('muted: mic closed, nothing heard'); return false; }
+if (s.phase === 'confirm') { this.note('waiting for yes or no'); return false; }
+if (s.phase !== 'awake') { this.note('asleep: say "Hey Jarvis" or press the hotkey'); return false; }
+return true;
+}
+timer() {
+if (!this.needAwake()) return;
+this.push([['KEV', 'Set a timer for ten minutes.'], ['JARVIS', 'Ten minutes, starting now.']], [['heard: "set a timer for ten minutes"', '#4fc0b6'], ['fast lane -> timer 10:00', '#4fc0b6']], { phase: 'sleep' });
+}
+invoice() {
+if (!this.needAwake()) return;
+if (!this.state.online) {
+return this.push([['KEV', "Move last week's invoice into Invoices."], ['JARVIS', "I'm offline. The network is down."]], [['claude: network down', '#f08a80']], { phase: 'sleep' });
+}
+this.push([['KEV', "Move last week's invoice into Invoices."], ['JARVIS', 'On it.'], ['JARVIS', 'Found invoice-1142.pdf in Downloads. Move it to Documents, Invoices?']], [['claude -p (session resumed)', '#e6a94a'], ['write action -> waiting for yes', '#e6a94a']], { phase: 'confirm' });
+}
+yes() {
+if (this.state.phase !== 'confirm') return this.note('nothing to confirm');
+this.push([['KEV', 'Yes.'], ['JARVIS', "Done. It's in Invoices."]], [['confirmed -> moved invoice-1142.pdf', '#79c886']], { phase: 'sleep' });
+}
+no() {
+if (this.state.phase !== 'confirm') return this.note('nothing to confirm');
+this.push([['KEV', 'No.'], ['JARVIS', 'Okay, left it where it is.']], [['declined -> no change']], { phase: 'sleep' });
+}
+hotkey() {
+const s = this.state;
+if (!s.mic) return this.note('mic offline', '#f08a80');
+if (s.muted) return this.note('muted: press twice to unmute');
+if (s.phase === 'confirm') return this.push([['JARVIS', 'Cancelled.']], [['hotkey -> cancelled pending action']], { phase: 'sleep' });
+this.push([['JARVIS', '(listening tone)']], [['hotkey -> listening, no wake word']], { phase: 'awake' });
+}
+mute() {
+const m = !this.state.muted;
+this.push([], [[m ? 'muted: mic closed' : 'unmuted: mic open']], { muted: m, phase: 'sleep' });
+}
+unplug() {
+if (this.state.mic) {
+this.push([['JARVIS', "I can't hear you. Something is wrong with the microphone."]], [['[!] No audio from the microphone for 10s. Device unplugged or blocked?', '#f08a80']], { mic: false, phase: 'sleep' });
+} else {
+this.push([], [['mic reopened at 16000 Hz', '#79c886']], { mic: true });
+}
+}
+network() {
+const o = !this.state.online;
+this.push([], [[o ? 'network back' : 'network down (fast lane still works)', o ? '#79c886' : '#f08a80']], { online: o });
+}
+reset() {
+this.setState({ phase: 'sleep', muted: false, mic: true, online: true, lines: [], log: [{ t: 'Listening for "Hey Jarvis".', c: '#d5e2df' }], clock: 0 });
+}
+renderVals() {
+const s = this.state;
+let trayLabel = 'Listening', trayStyle = 'border: 3px solid #0d6b66';
+if (!s.mic) { trayLabel = 'Problem: microphone'; trayStyle = 'background: #a3332b'; }
+else if (s.muted) { trayLabel = 'Muted'; trayStyle = 'border: 3px solid #5b6a68; background: repeating-linear-gradient(135deg, transparent 0 4px, #5b6a68 4px 6px)'; }
+else if (s.phase === 'confirm') { trayLabel = 'Waiting for yes'; trayStyle = 'border: 3px dashed #9a5b00'; }
+else if (s.phase === 'awake') { trayLabel = 'Hearing'; trayStyle = 'background: #0d6b66'; }
+const plain = '#ffffff', hot = '#d7ebe8';
+const acts = [
+['Say "Hey Jarvis"', () => this.wake(), s.phase === 'sleep' && !s.muted && s.mic],
+['Say "Set a timer for ten minutes"', () => this.timer(), s.phase === 'awake'],
+["Say \"Move last week's invoice into Invoices\"", () => this.invoice(), s.phase === 'awake'],
+['Say "Yes"', () => this.yes(), s.phase === 'confirm'],
+['Say "No"', () => this.no(), s.phase === 'confirm'],
+['Press hotkey once', () => this.hotkey(), false],
+[s.muted ? 'Press hotkey twice (unmute)' : 'Press hotkey twice (mute)', () => this.mute(), false],
+[s.mic ? 'Unplug the mic' : 'Plug the mic back in', () => this.unplug(), !s.mic],
+[s.online ? 'Drop the network' : 'Restore the network', () => this.network(), false],
+['Start over', () => this.reset(), false]
+];
+return {
+trayLabel, trayStyle,
+actions: acts.map(([label, run, next]) => ({ label, run, bg: next ? hot : plain })),
+lines: s.lines.map(l => ({ who: l.who, text: l.text, color: l.who === 'KEV' ? '#4d5c5a' : '#0d6b66' })),
+empty: s.lines.length === 0,
+log: s.log.map(g => ({ text: g.t, color: g.c }))
+};
+}
+}
+</script>
+</body>
+</html>
