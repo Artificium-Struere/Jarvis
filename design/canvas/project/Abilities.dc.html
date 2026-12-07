@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S9 Ability builder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0d6b66}a:hover{color:#09504c}
+</style>
+</helmet>
+<div style="width: 1200px; height: 820px; box-sizing: border-box; padding: 48px 56px; background: #eef1f0; color: #14201f; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 20px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #4d5c5a">S9 Ability builder · epic E8 · signed Dec 7</div>
+    <h1 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 36px">"Learn to…"</h1>
+    <p style="margin: 0; font-size: 15px; color: #4d5c5a; max-width: 820px">Kev asks for a new ability. Claude Code builds and tests it in the Debian box. The core checks it and opens a PR, and it goes live only when Kev says "approve it". The builder can change abilities but never the core.</p>
+  </div>
+
+  <div style="display: flex; gap: 8px; align-items: stretch">
+    <div style="flex: 1; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #0d6b66">1 · ASK</div>
+      <div style="font-weight: 600; font-size: 14px">"Learn to…"</div>
+      <div style="font-size: 12px; color: #4d5c5a">JARVIS repeats back what it will build.</div>
+    </div>
+    <div style="align-self: center; color: #0d6b66" aria-hidden="true">→</div>
+    <div style="flex: 1; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #0d6b66">2 · BUILD · BOX</div>
+      <div style="font-weight: 600; font-size: 14px">Code + tests</div>
+      <div style="font-size: 12px; color: #4d5c5a">Branch ability/name. Stops after 3 identical failures.</div>
+    </div>
+    <div style="align-self: center; color: #0d6b66" aria-hidden="true">→</div>
+    <div style="flex: 1; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #0d6b66">3 · CHECK · CORE</div>
+      <div style="font-weight: 600; font-size: 14px">Path + needs</div>
+      <div style="font-size: 12px; color: #4d5c5a">Only abilities/name/ changed. Needs from the fixed list.</div>
+    </div>
+    <div style="align-self: center; color: #0d6b66" aria-hidden="true">→</div>
+    <div style="flex: 1; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #0d6b66">4 · PR · GITHUB</div>
+      <div style="font-weight: 600; font-size: 14px">Opened by the core</div>
+      <div style="font-size: 12px; color: #4d5c5a">The GitHub login never enters the box.</div>
+    </div>
+    <div style="align-self: center; color: #0d6b66" aria-hidden="true">→</div>
+    <div style="flex: 1; background: #0d6b66; color: #ffffff; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #cfe9e6">5 · KEV</div>
+      <div style="font-weight: 600; font-size: 14px">"Approve it"</div>
+      <div style="font-size: 12px; color: #d9efec">Merged, loaded, live. "Remove it" undoes it.</div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 18px">
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 9px">
+      <h2 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-size: 18px">Sample: a new ability</h2>
+      <div style="display: flex; flex-direction: column; gap: 7px; font-size: 14px">
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4d5c5a; width: 60px; flex: none">KEV</span><span>Learn to tell me the weather every morning at 7.</span></div>
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0d6b66; width: 60px; flex: none">JARVIS</span><span>I'll build a morning weather ability: a forecast at 7 a.m. Building it in my Linux box now.</span></div>
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0d6b66; width: 60px; flex: none">JARVIS</span><span>Built and tested, 4 tests pass. It needs the internet and a schedule, and nothing on your PC. It uses a free forecast service with no key. Say "approve it" to switch it on.</span></div>
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4d5c5a; width: 60px; flex: none">KEV</span><span>Approve it.</span></div>
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0d6b66; width: 60px; flex: none">JARVIS</span><span>Morning weather is live. First forecast tomorrow at 7.</span></div>
+      </div>
+      <div style="font-size: 12px; color: #9a5b00">If an ability needs a paid service or a key, JARVIS stops and asks for the key and a spend cap first.</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="background: #14201f; color: #d5e2df; border-radius: 8px; padding: 14px 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.55; white-space: pre">abilities/morning_weather/
+  ability.toml
+  run.py
+  test_ability.py
+  README.md
+
+<span style="color: #93a5a2"># ability.toml</span>
+name     = "morning weather"
+triggers = ["morning weather",
+            "weather this morning"]
+needs    = ["internet", "schedule"]</div>
+      <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-weight: 600; font-size: 14px">Off limits to the builder</div>
+        <div style="font-size: 13px; color: #4d5c5a">Voice loop, safety rules, CLAUDE.md, tray, hands and the ability loader. Changes to these go through Kev and the normal ring.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":820}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

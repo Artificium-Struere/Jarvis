@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S7 Memory and guardrails</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0d6b66}a:hover{color:#09504c}
+</style>
+</helmet>
+<div style="width: 1200px; height: 820px; box-sizing: border-box; padding: 48px 56px; background: #eef1f0; color: #14201f; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 22px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #4d5c5a">S7 Memory and guardrails · epic E6</div>
+    <h1 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 36px">Plain files Kev can read and edit</h1>
+    <p style="margin: 0; font-size: 15px; color: #4d5c5a; max-width: 780px">Everything JARVIS remembers is a text file on Kev's PC. Nothing is stored in the cloud. DEFAULT: audio is never saved, and transcripts are deleted after 7 days.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px">
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.6">
+      <div style="font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 14px; margin-bottom: 4px">C:\Jarvis</div>
+      <div>CLAUDE.md <span style="color: #4d5c5a">· rules</span></div>
+      <div>config.py <span style="color: #4d5c5a">· settings</span></div>
+      <div>memory\</div>
+      <div style="padding-left: 18px">kev.md <span style="color: #4d5c5a">· facts</span></div>
+      <div style="padding-left: 18px">preferences.md</div>
+      <div style="padding-left: 18px">transcripts\</div>
+      <div style="padding-left: 36px">2026-12-07.local.md</div>
+      <div style="padding-left: 36px">2026-12-06.local.md</div>
+      <div style="font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; color: #4d5c5a; margin-top: 8px">*.local.md never goes to git (.gitignore in PR #1).</div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+      <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+        <div style="font-weight: 600; font-size: 14px">CLAUDE.md (guardrails)</div>
+        <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.6; white-space: pre-wrap; color: #14201f"># JARVIS rules
+- Speak in two sentences or fewer.
+- Read-only actions: go ahead.
+- Writes, sends, deletes, typing into
+  apps: ask Kev and wait for "yes".
+- Never spend money or buy usage.
+- Never read out passwords or keys.
+- At the Claude plan limit: say so, stop.</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+        <div style="font-weight: 600; font-size: 14px">memory\kev.md (sample)</div>
+        <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.6; white-space: pre-wrap; color: #14201f"># Kev
+- Greeting: "What's up killa Kev!"
+- Business: Artificium Struere
+- Invoices folder: Documents\Invoices
+- Prefers short answers
+
+<span style="color: #4d5c5a">"Remember that..." adds a line.
+"Forget that..." removes one.</span></div>
+      </div>
+      <div style="grid-column: span 2; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+        <div style="font-weight: 600; font-size: 14px">Start on boot</div>
+        <div style="font-size: 14px; color: #4d5c5a">JARVIS starts minimised to the tray when Windows signs in. Toggle it from the tray menu (S6). If the mic is missing at boot, the tray turns red. JARVIS does not speak until Kev clicks it.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":820}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

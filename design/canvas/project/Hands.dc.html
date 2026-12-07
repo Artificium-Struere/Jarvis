@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S5 Desktop hands</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0d6b66}a:hover{color:#09504c}
+</style>
+</helmet>
+<div style="width: 1200px; height: 820px; box-sizing: border-box; padding: 48px 56px; background: #eef1f0; color: #14201f; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 24px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #4d5c5a">S5 Desktop hands · epic E4 · desktop.py</div>
+    <h1 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 36px">Paste, type, focus</h1>
+    <p style="margin: 0; font-size: 15px; color: #4d5c5a; max-width: 780px">Three actions in other apps. Focusing a window is harmless and runs unasked. Typing or pasting into another app needs a spoken "yes" first (DEFAULT). A small overlay shows what is about to happen.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #2f7a3a">FOCUS · UNASKED</div>
+      <div style="font-weight: 600">"Switch to Chrome."</div>
+      <div style="font-size: 13px; color: #4d5c5a">Brings the window forward. Says "Can't find it" if nothing matches.</div>
+    </div>
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #9a5b00">PASTE · ASKS FIRST</div>
+      <div style="font-weight: 600">"Paste that summary into Notepad."</div>
+      <div style="font-size: 13px; color: #4d5c5a">Puts text on the clipboard, focuses the target, then pastes once Kev says yes.</div>
+    </div>
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #9a5b00">TYPE · ASKS FIRST</div>
+      <div style="font-weight: 600">"Type my address."</div>
+      <div style="font-size: 13px; color: #4d5c5a">Types into the focused field. Never presses Enter or Send by itself.</div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 24px; align-items: flex-start">
+    <div style="flex: 1; min-width: 0; background: #d5dcdb; border-radius: 8px; padding: 24px; position: relative; height: 360px; box-sizing: border-box">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4d5c5a">WINDOWS DESKTOP (mock)</div>
+      <div style="position: absolute; left: 40px; top: 56px; width: 380px; height: 240px; background: #ffffff; border: 1px solid #a9b6b4; border-radius: 6px">
+        <div style="height: 30px; border-bottom: 1px solid #c9d3d1; display: flex; align-items: center; padding: 0 10px; font-size: 12px">notes.txt - Notepad</div>
+        <div style="padding: 10px; font-size: 13px; color: #4d5c5a">|</div>
+      </div>
+      <div style="position: absolute; right: 24px; bottom: 24px; width: 300px; background: #14201f; color: #e3ecea; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 6px 20px rgba(20,32,31,0.25)">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #4fc0b6">JARVIS · WAITING FOR YES</div>
+        <div style="font-size: 14px">Paste 4 lines into <b>notes.txt - Notepad</b>?</div>
+        <div style="font-size: 12px; color: #93a5a2">Say "yes" or "no". Cancels in 8 s.</div>
+      </div>
+    </div>
+    <div style="width: 340px; flex: none; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-size: 18px">Rules</h2>
+      <ul style="margin: 0; padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 6px">
+        <li>Overlay names the exact window before acting.</li>
+        <li>If focus changes before the yes, JARVIS stops and asks again.</li>
+        <li>Never presses Enter, Send or Submit.</li>
+        <li>"Stop" or the hotkey releases the keyboard at once.</li>
+        <li>The old clipboard comes back after a paste.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":820}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

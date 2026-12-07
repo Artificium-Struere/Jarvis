@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S1 Voice: wake to answer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0d6b66}a:hover{color:#09504c}
+</style>
+</helmet>
+<div style="width: 1200px; height: 820px; box-sizing: border-box; padding: 48px 56px; background: #eef1f0; color: #14201f; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #4d5c5a">S1 Voice · epics E1, E2 · audio only</div>
+    <h1 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 36px">Wake to answer</h1>
+    <p style="margin: 0; font-size: 15px; color: #4d5c5a; max-width: 760px">JARVIS has no window. This board is the voice loop as Kev hears it, one state per box, left to right. The mic is closed whenever JARVIS is speaking.</p>
+  </div>
+
+  <div style="display: flex; gap: 10px; align-items: stretch">
+    <div style="flex: 1; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0d6b66">1 · SLEEP</div>
+      <div style="font-weight: 600; font-size: 15px">Listening for "Hey Jarvis"</div>
+      <div style="font-size: 13px; color: #4d5c5a">Local wake model. Nothing leaves the PC.</div>
+    </div>
+    <div style="align-self: center; font-size: 20px; color: #0d6b66" aria-hidden="true">→</div>
+    <div style="flex: 1; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0d6b66">2 · WAKE</div>
+      <div style="font-weight: 600; font-size: 15px">Score ≥ 0.50</div>
+      <div style="font-size: 13px; color: #4d5c5a">Then ignores repeats for 2 s.</div>
+    </div>
+    <div style="align-self: center; font-size: 20px; color: #0d6b66" aria-hidden="true">→</div>
+    <div style="flex: 1; background: #0d6b66; color: #ffffff; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #cfe9e6">3 · GREET</div>
+      <div style="font-weight: 600; font-size: 15px">"What's up killa Kev!"</div>
+      <div style="font-size: 13px; color: #d9efec">Cached file, no delay. Mic closed.</div>
+    </div>
+    <div style="align-self: center; font-size: 20px; color: #0d6b66" aria-hidden="true">→</div>
+    <div style="flex: 1; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0d6b66">4 · HEAR · E2</div>
+      <div style="font-weight: 600; font-size: 15px">Record the request</div>
+      <div style="font-size: 13px; color: #4d5c5a">Stops at 1.2 s of silence. Local transcription.</div>
+    </div>
+    <div style="align-self: center; font-size: 20px; color: #0d6b66" aria-hidden="true">→</div>
+    <div style="flex: 1; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0d6b66">5 · ROUTE</div>
+      <div style="font-weight: 600; font-size: 15px">Fast lane or Claude</div>
+      <div style="font-size: 13px; color: #4d5c5a">DEFAULT: time, date, timers, mute and repeat stay local.</div>
+    </div>
+    <div style="align-self: center; font-size: 20px; color: #0d6b66" aria-hidden="true">→</div>
+    <div style="flex: 1; background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0d6b66">6 · ANSWER</div>
+      <div style="font-weight: 600; font-size: 15px">Speak, then sleep</div>
+      <div style="font-size: 13px; color: #4d5c5a">Mic closed while speaking, reopened after.</div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-size: 18px">Sample exchange</h2>
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4d5c5a; width: 64px">KEV</span><span>Hey Jarvis.</span></div>
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0d6b66; width: 64px">JARVIS</span><span>What's up killa Kev!</span></div>
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4d5c5a; width: 64px">KEV</span><span>Set a timer for ten minutes.</span></div>
+        <div style="display: flex; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #0d6b66; width: 64px">JARVIS</span><span>Ten minutes, starting now.</span></div>
+        <div style="font-size: 12px; color: #4d5c5a">Fast lane: answered locally in under a second, no Claude call.</div>
+      </div>
+    </div>
+    <div style="background: #ffffff; border: 1px solid #c9d3d1; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-size: 18px">When something breaks</h2>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+        <div><b>Mic gives no audio for 10 s</b><br><span style="color: #4d5c5a">JARVIS says "I can't hear you. Something is wrong with the microphone." The console prints the cause.</span></div>
+        <div><b>Network down on a Claude request</b><br><span style="color: #4d5c5a">"I'm offline. The network is down." The fast lane keeps working.</span></div>
+        <div><b>Claude plan limit reached</b><br><span style="color: #9a5b00">New: "I've hit the Claude limit for now." No extra usage is bought (spend cap, Dec 7).</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":820}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

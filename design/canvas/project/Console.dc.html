@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S2 Console</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0d6b66}a:hover{color:#09504c}
+</style>
+</helmet>
+<div style="width: 1200px; height: 820px; box-sizing: border-box; padding: 48px 56px; background: #eef1f0; color: #14201f; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 22px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #4d5c5a">S2 Console · epic E1 · jarvis.py</div>
+    <h1 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 36px">The terminal window</h1>
+    <p style="margin: 0; font-size: 15px; color: #4d5c5a; max-width: 780px">Three states, with text taken from PR #1 as built. Errors print a cause and a fix. They never fail silently.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-weight: 600; font-size: 14px">1 · Listening (normal run)</div>
+      <div style="background: #14201f; color: #d5e2df; border-radius: 8px; padding: 16px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; line-height: 1.55; white-space: pre; overflow: hidden; height: 250px; box-sizing: border-box">  JARVIS
+  Loading wake word model... 'hey_jarvis' ready (threshold 0.5)
+  Mic open at 16000 Hz
+
+  Listening for "Hey Jarvis".  Ctrl+C to quit.
+
+  [09:14:02] wake word (score 0.873) -&gt; greeting
+  [09:31:47] wake word (score 0.711) -&gt; greeting
+<span style="color: #4fc0b6">  [09:31:49] heard: "set a timer for ten minutes"   (E2)
+  [09:31:49] fast lane -&gt; timer 10:00                (E2)</span></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-weight: 600; font-size: 14px">2 · Tune mode (jarvis.py --tune)</div>
+      <div style="background: #14201f; color: #d5e2df; border-radius: 8px; padding: 16px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; line-height: 1.55; white-space: pre; overflow: hidden; height: 250px; box-sizing: border-box">  Listening for "Hey Jarvis".  Ctrl+C to quit.
+
+  score [###                                     ] 0.071
+  score [##########################              ] 0.652
+  [09:40:12] wake word (score 0.652) -&gt; greeting
+
+<span style="color: #93a5a2">  Say the wake phrase a few times and note the peak.
+  Say other things and note the noise floor.
+  Set WAKE_THRESHOLD in config.py between the two.</span></div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-weight: 600; font-size: 14px">3 · Stopped (loud failure)</div>
+    <div style="background: #14201f; color: #d5e2df; border-radius: 8px; padding: 16px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; line-height: 1.55; white-space: pre; overflow: hidden; box-sizing: border-box"><span style="color: #f08a80">  STOPPED: No greeting audio at C:\Jarvis\assets\greeting.mp3</span>
+  Run: python setup_assets.py
+
+<span style="color: #e6a94a">  [!] No audio from the microphone for 10s. Device unplugged or blocked?</span></div>
+  </div>
+  <div style="font-size: 12px; color: #4d5c5a">Teal lines are new in E2 and not built yet. Everything else matches PR #1 today.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":820}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

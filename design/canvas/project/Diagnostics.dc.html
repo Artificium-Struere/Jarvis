@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S3 Setup and diagnostics</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&amp;family=IBM+Plex+Sans:wght@400;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0d6b66}a:hover{color:#09504c}
+</style>
+</helmet>
+<div style="width: 1200px; height: 820px; box-sizing: border-box; padding: 48px 56px; background: #eef1f0; color: #14201f; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 22px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #4d5c5a">S3 Setup and diagnostics · epic E1 · setup_assets.py, check_audio.py</div>
+    <h1 style="margin: 0; font-family: Archivo, system-ui, sans-serif; font-weight: 800; font-size: 36px">Install once, check when broken</h1>
+    <p style="margin: 0; font-size: 15px; color: #4d5c5a; max-width: 780px">Setup renders the phrases and fetches the wake model. Check audio tests four layers separately and names the one that broke. Text matches PR #1.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 18px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-weight: 600; font-size: 14px">1 · python setup_assets.py</div>
+      <div style="background: #14201f; color: #d5e2df; border-radius: 8px; padding: 16px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.55; white-space: pre; overflow: hidden; height: 470px; box-sizing: border-box">Wake word model: hey_jarvis
+  ready: hey_jarvis_v0.1.onnx
+Voice: en-GB-RyanNeural
+  greeting: rendering
+    "What's up killa Kev!" ... 14 KB
+  mic_error: rendering
+    "I can't hear you. ..." ... 31 KB
+  offline: rendering
+    "I'm offline. ..." ... 19 KB
+
+Assets ready in C:\Jarvis\assets
+Next: python check_audio.py</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-weight: 600; font-size: 14px">2 · python check_audio.py</div>
+      <div style="background: #14201f; color: #d5e2df; border-radius: 8px; padding: 16px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.55; white-space: pre; overflow: hidden; height: 470px; box-sizing: border-box">DEVICES
+  [ 1] Microphone (USB Audio Device)          in
+  [ 4] Speakers (Realtek(R) Audio)            out
+  To pin a device, set INPUT_DEVICE / OUTPUT_DEVICE in config.py
+
+MICROPHONE
+  Say something for 3 seconds...
+  [##################                      ] 0.412
+  Captured 37 frames, peak level 0.412
+
+PLAYBACK
+  Playing your recording back...
+  Playback OK
+
+EDGE-TTS
+  Voice: en-GB-RyanNeural
+  Synthesised in 0.64s
+<span style="color: #f08a80">  FAILED: edge-tts failed: cannot reach speech.platform.bing.com</span>
+
+  devices      OK
+  microphone   OK
+  playback     OK
+<span style="color: #f08a80">  edge-tts     FAILED</span>
+Fix the failures above before running jarvis.py.</div>
+    </div>
+  </div>
+  <div style="font-size: 12px; color: #4d5c5a">Sample run with one failure shown. Device names, sizes and timings are examples, not readings from Kev's PC.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":820}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
