@@ -164,7 +164,7 @@ Build Hub: `hub/build-hub.html`, published privately at https://claude.ai/artifa
 
 `build | step | waits on | last updated`
 
-JARVIS | mh2.4 open (freeze not signed); E7 Debian box built ahead of the freeze on the branch, not merged | Kev: sign off the freeze (mh2.4 STOP), then the E7 code can go to a PR and merge | Dec 7
+JARVIS | mh3.2 (E7 Debian box: PR open, GitHub test build running; E1: held at mh3.2 for Kev's PC test) | Kev: merge the E7 PR when its build is green (mh3.3), then install on the PC (mh3.4) | Dec 7
 
 ### Step log
 
@@ -214,10 +214,13 @@ JARVIS | mh2.4 open (freeze not signed); E7 Debian box built ahead of the freeze
 - Dec 7: environment. This cloud environment (DATAROOM) now allows deb.debian.org and
   downloads.claude.ai, approved by Kev through the approval prompts, for test builds.
 
+- Dec 7: **mh2.4 Freeze signed by Kev** ("freeze it"). The canvas is frozen as of version 11 (9 surface
+  boards plus the prototype), with the DEFAULTs in scope.md accepted as they stand. New ideas go on a concepts canvas.
+- Dec 7: mh3.2 Push. E7 PR opened from `ccr-5ef7f80d-8qrm4l` into `main`. It also carries harness.md,
+  scope.md, the Build Hub source and the canvas source.
+
 ### Waiting on Kev
 
-- **mh2.4 Freeze (STOP, Kev)**: say "freeze it" to sign off the canvas as it stands (or give walkthrough
-  changes first). Only then does E7 go to a PR (mh3.2).
 - **mh3.3 (E7, Kev)**: merge the PR once its GitHub test build is green. Merging publishes the
   first box image as a GitHub Release.
 - **mh3.4 (E7, Kev)**: on the PC, run `python linux\box.py install`, `login`, then `ask "..."`,

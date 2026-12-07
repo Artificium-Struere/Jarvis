@@ -162,3 +162,9 @@ Kev asked for JARVIS to program itself using Linux, building the new abilities h
 - **Undo.** "Remove the <name> ability" reverts its PR after a spoken yes.
 
 Signed (Kev, for Artificium Struere): Kev, E8 signed  Date: Dec 7, 2026
+
+---
+
+## mh2.4 Freeze
+
+Design frozen Dec 7, 2026 by Kev ("freeze it"): canvas version 11, with the DEFAULTs above accepted as they stand.
