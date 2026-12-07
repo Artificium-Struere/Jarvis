@@ -164,7 +164,7 @@ Build Hub: `hub/build-hub.html`, published privately at https://claude.ai/artifa
 
 `build | step | waits on | last updated`
 
-JARVIS | mh3.2 (E7 Debian box: PR open, GitHub test build running; E1: held at mh3.2 for Kev's PC test) | Kev: merge the E7 PR when its build is green (mh3.3), then install on the PC (mh3.4) | Dec 7
+JARVIS | mh3.2 (E7 Debian box: PR #2 open, GitHub test build green; E1: held at mh3.2 for Kev's PC test) | Kev: merge the E7 PR when its build is green (mh3.3), then install on the PC (mh3.4) | Dec 7
 
 ### Step log
 
