@@ -1,0 +1,71 @@
+# Builds JARVIS's Debian box (epic E7) from linux/.
+#
+# Pull request: build and smoke-test only (the preview).
+# Push to main: build, smoke-test and publish jarvis-box.tar.gz as a
+# GitHub Release tagged box-YYYYMMDD-<sha>. linux/box.py installs the newest one.
+#
+# Spend cap: runs on GitHub's free Actions minutes. Keep the account's
+# Actions spending limit at $0 so an overrun stops instead of billing.
+name: JARVIS box
+
+on:
+  pull_request:
+    paths: ["linux/**", ".github/workflows/jarvis-box.yml"]
+  push:
+    branches: [main]
+    paths: ["linux/**", ".github/workflows/jarvis-box.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jarvis-box-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Name this build
+        id: v
+        run: echo "tag=box-$(date -u +%Y%m%d)-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Build the image
+        run: docker build --pull --build-arg BOX_VERSION=${{ steps.v.outputs.tag }} -t jarvis-box linux/
+
+      - name: Smoke test
+        run: |
+          docker run --rm -u jarvis jarvis-box bash -lc '
+            set -e
+            test "$(id -un)" = jarvis
+            claude --version
+            python3 --version
+            git --version
+            grep -q "enabled = false" /etc/wsl.conf
+            grep -q bypassPermissions ~/.claude/settings.json
+            test -f ~/CLAUDE.md
+            test "$(cat /etc/jarvis-box-version)" = "${{ steps.v.outputs.tag }}"
+          '
+
+      - name: Export the filesystem
+        if: github.event_name != 'pull_request'
+        run: |
+          cid=$(docker create jarvis-box)
+          docker export "$cid" | gzip -6 > jarvis-box.tar.gz
+          docker rm "$cid"
+          sha256sum jarvis-box.tar.gz | tee jarvis-box.tar.gz.sha256
+          ls -lh jarvis-box.tar.gz
+
+      - name: Publish the release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" \
+            jarvis-box.tar.gz jarvis-box.tar.gz.sha256 \
+            --title "JARVIS box ${{ steps.v.outputs.tag }}" \
+            --notes "Debian 13 box for JARVIS, built from ${GITHUB_SHA::7}. Install or update on Windows: python linux\\box.py install (or reset)."

@@ -164,7 +164,7 @@ Build Hub: `hub/build-hub.html`, published privately at https://claude.ai/artifa
 
 `build | step | waits on | last updated`
 
-JARVIS | mh2.3 (code held at mh3.2 on PR #1) | Kev: click through the prototype and confirm or change the 6 DEFAULTs (mh2.3), then sign off the freeze (mh2.4 STOP) | Dec 7
+JARVIS | mh2.4 open (freeze not signed); E7 Debian box built ahead of the freeze on the branch, not merged | Kev: sign off the freeze (mh2.4 STOP), then the E7 code can go to a PR and merge | Dec 7
 
 ### Step log
 
@@ -196,14 +196,34 @@ JARVIS | mh2.3 (code held at mh3.2 on PR #1) | Kev: click through the prototype 
   it goes live on a spoken "approve it". The builder may touch abilities only, never the core.
   The GitHub login stays on Windows. Canvas board S9 added. The build stays at mh2.3.
 
+- Dec 7: Kev said "I want the Linux build". The mh2.4 freeze is **not signed**: that STOP is
+  Kev's, and he hasn't said "freeze it". The agent built E7 on the working branch ahead
+  of the freeze, at Kev's request. It stays unmerged, with no PR, until Kev signs off the freeze.
+- Dec 7: order change, proposed. E7 (Debian box) is built standalone, ahead of E3. It works
+  without voice through `linux/box.py`. Its voice hookup ("Hey Jarvis, ...") arrives with E3.
+- Dec 7: E7 code on `ccr-5ef7f80d-8qrm4l`: `linux/Dockerfile`, `provision.sh`, `rootfs/`
+  (the seal in wsl.conf, bypass settings, the box's CLAUDE.md), `linux/box.py` (install, check,
+  login, shell, ask, run, status, stop, reset) and `.github/workflows/jarvis-box.yml`
+  (PR: test build; main: publish a Release).
+  Verified in this session: the real image builds (426 MB compressed, Claude Code 2.1.337
+  inside), and box.py was run end to end against a Docker stand-in for wsl.exe and a mock
+  GitHub release server. Download, checksum, the auth header stripped on the storage
+  redirect, import, seal check, reset, cached image, wrong token, and prompt quoting all pass.
+  Two bugs were found and fixed: the settings folder was owned by root, and the seal check
+  missed WSLInterop-late. Not verified: real WSL on Windows. That happens at mh3.4 on Kev's PC.
+- Dec 7: environment. This cloud environment (DATAROOM) now allows deb.debian.org and
+  downloads.claude.ai, approved by Kev through the approval prompts, for test builds.
+
 ### Waiting on Kev
 
-- **mh2.3 Walkthrough (Kev and agent)**: open the canvas, press Play on the Prototype
-  board and click through. Leave a comment on any board you want changed, and confirm or
-  change each DEFAULT: the fast-lane list, the yes rules, 7-day transcripts, open speakers,
-  Windows 11 with Python 3.11, and Ctrl+Alt+J. Also walk the new S8 Linux box and S9 ability builder boards. The agent logs and folds in every change.
-- **mh2.4 Freeze (STOP, Kev)**: sign off the canvas. After that, PR #1 resumes at mh3 and
-  is checked against the frozen design.
+- **mh2.4 Freeze (STOP, Kev)**: say "freeze it" to sign off the canvas as it stands (or give walkthrough
+  changes first). Only then does E7 go to a PR (mh3.2).
+- **mh3.3 (E7, Kev)**: merge the PR once its GitHub test build is green. Merging publishes the
+  first box image as a GitHub Release.
+- **mh3.4 (E7, Kev)**: on the PC, run `python linux\box.py install`, `login`, then `ask "..."`,
+  and send the `check` output. That's the live verification. Doc 3 is written from it.
+- **E1 (PR #1)**: held at mh3.2 until Kev's fresh-clone `check_audio.py` result arrives. He reported
+  the local app "not working anymore".
 
 ---
 
