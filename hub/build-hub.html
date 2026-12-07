@@ -119,7 +119,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 <main id="overview" data-view>
   <div class="sec">
     <span class="eyebrow">Updated Dec 7, 2026 · 1 build</span>
-    <h1>JARVIS is at <span class="code">mh2.4</span>. It waits on Kev to freeze the design.</h1>
+    <h1>JARVIS is at <span class="code">mh3.2</span>. The Debian box PR is open.</h1>
     <p class="lede">Scope signed Dec 7 at a $0 price. The canvas and prototype are drafted: <a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x">open the canvas</a> and press Play on the Prototype board. The code is held at <span class="code">mh3.2</span> on PR #1 until the design freezes at <span class="code">mh2.4</span>.</p>
   </div>
 
@@ -135,17 +135,17 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
           <li><span class="code">1.4</span><span>STOP, client signs: signed Dec 7</span></li>
         </ol>
       </details></div>
-      <div class="panel"><details open>
-        <summary><span class="eyebrow">mh2 Design</span><span class="count">1</span><span class="names">JARVIS, at mh2.4</span><span class="hint">Steps and stops</span></summary>
+      <div class="panel"><details>
+        <summary><span class="eyebrow">mh2 Design</span><span class="count">0</span><span class="names">JARVIS passed Dec 7 (frozen)</span><span class="hint">Steps and stops</span></summary>
         <ol>
           <li><span class="code">2.1</span><span>Wireframes: done Dec 7, 9 boards (E7, E8 added)</span></li>
           <li><span class="code">2.2</span><span>Prototype: done Dec 7, interactive board</span></li>
           <li><span class="code">2.3</span><span>Walkthrough: open, the defaults stand unless Kev changes them</span></li>
-          <li><span class="code">2.4</span><span class="stop">STOP, client signs off the freeze ← JARVIS</span></li>
+          <li><span class="code">2.4</span><span>STOP, client signs off the freeze: frozen Dec 7</span></li>
         </ol>
       </details></div>
-      <div class="panel"><details>
-        <summary><span class="eyebrow">mh3 Dev</span><span class="count">0</span><span class="names">JARVIS code held at mh3.2 (PR #1) until mh2.4</span><span class="hint">Steps and gates</span></summary>
+      <div class="panel"><details open>
+        <summary><span class="eyebrow">mh3 Dev</span><span class="count">1</span><span class="names">JARVIS: E7 box PR open; E1 waits on the PC test</span><span class="hint">Steps and gates</span></summary>
         <ol>
           <li><span class="code">3.1</span><span>Branch: reached</span></li>
           <li><span class="code">3.2</span><span>Push: PR #1 open, held until the freeze</span></li>
@@ -169,7 +169,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
     <h2 id="ship-h">Shipping <span class="eyebrow">P1, from GitHub</span></h2>
     <div class="nums">
       <div class="num"><b>0</b><span>PRs merged</span></div>
-      <div class="num"><b>1</b><span>PRs open (#1)</span></div>
+      <div class="num"><b>2</b><span>PRs open</span></div>
       <div class="num"><b>0.0</b><span>PRs a day, since Aug 23</span></div>
       <div class="num"><b>0</b><span>Lines shipped to main</span></div>
       <div class="num"><b>1,003</b><span>Lines waiting on PR #1</span></div>
@@ -195,9 +195,9 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
       <tbody>
         <tr>
           <td><button class="row-toggle" aria-expanded="false" aria-controls="n-jarvis">JARVIS</button><span class="sub">Windows voice assistant</span></td>
-          <td><span class="code">mh2.4</span><span class="sub">E7 box built on the branch, not merged</span></td>
+          <td><span class="code">mh3.2</span><span class="sub">E7 box PR open, design frozen Dec 7</span></td>
           <td>Kev's Windows PC<span class="sub">not run there yet</span></td>
-          <td><span class="pill wait">Kev: freeze it</span></td>
+          <td><span class="pill wait">Kev: merge when green</span></td>
         </tr>
         <tr class="notes" id="n-jarvis" hidden><td colspan="4"><ul>
           <li>Wake word and cached greeting (epic E1) are written and compile. They have never run on the target machine, and the README asks for testing there.</li>
@@ -219,8 +219,8 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
         <thead><tr><th>App</th><th>1 · Canvas</th><th>2 · Prototype</th><th>3 · Live vs design</th><th>Scope</th></tr></thead>
         <tbody><tr>
           <td><b>JARVIS</b></td>
-          <td><a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x" class="pill ok">Drafted Dec 7</a></td>
-          <td><a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x#artboard-Prototype" class="pill ok">Drafted Dec 7</a></td>
+          <td><a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x" class="pill ok">Frozen Dec 7</a></td>
+          <td><a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x#artboard-Prototype" class="pill ok">Frozen Dec 7</a></td>
           <td><span class="pill owed">Owed until mh3.4</span></td>
           <td><span class="pill ok">scope.md, signed Dec 7</span></td>
         </tr></tbody>
@@ -234,7 +234,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
   <div class="sec">
     <span class="eyebrow">P3 · canvases, prototypes, live vs design</span>
     <h1>Designs</h1>
-    <p class="lede">Drafted Dec 7 and not yet frozen. Tap a board for its summary, or <a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x">open the canvas</a> to see it full size.</p>
+    <p class="lede">Frozen Dec 7. Tap a board for its summary, or <a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x">open the canvas</a> to see it full size.</p>
   </div>
   <div class="tools">
     <input id="design-search" type="search" placeholder="Search screens" aria-label="Search screens">
@@ -344,7 +344,7 @@ function drawGallery(){
 }
 function preview(id){
   const d=designs.find(x=>x.id===id); const p=$("#preview");
-  p.innerHTML=`<span class="eyebrow">Preview · ${d.epic} · ${d.surface}</span><h3>${esc(d.name)} <span class="pill ok">Drafted Dec 7</span></h3><p>The board shows:</p><ul>${d.show.map(s=>`<li>${esc(s)}</li>`).join("")}</ul><p><a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x#artboard-${d.board}">Open this board on the canvas</a></p>`;
+  p.innerHTML=`<span class="eyebrow">Preview · ${d.epic} · ${d.surface}</span><h3>${esc(d.name)} <span class="pill ok">Frozen Dec 7</span></h3><p>The board shows:</p><ul>${d.show.map(s=>`<li>${esc(s)}</li>`).join("")}</ul><p><a href="https://claude.ai/artifact/21WArJUwwRkvey3c9dB28x#artboard-${d.board}">Open this board on the canvas</a></p>`;
   p.hidden=false; p.scrollIntoView({block:"nearest"});
 }
 $("#design-search").addEventListener("input",drawGallery);
